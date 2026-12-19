@@ -1,0 +1,27 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TipJar Agent — creator tips on Stellar</title>
+<style>body{font-family:system-ui;margin:0;background:#0b1020;color:#eef}main{max-width:760px;margin:auto;padding:24px}
+.card{background:#151c38;border-radius:16px;padding:18px;margin:14px 0}input,button{padding:10px;border-radius:10px;border:0}
+button{background:#ffd166;font-weight:700;cursor:pointer}.muted{color:#9fb0d8}a{color:#8ecbff}</style></head>
+<body><main><h1>🫙 TipJar Agent</h1>
+<p class="muted">Fans tip a creator in XLM. The agent instantly splits every tip to the
+creator, editor, and musician in <b>one Stellar transaction</b> — no platform cut,
+no waiting for payout day. Mention a collaborator in your message and the agent boosts their share.</p>
+<div class="card"><h3>Team &amp; default split</h3><div id="team">loading…</div></div>
+<div class="card"><h3>Send a tip (testnet)</h3>
+<input id="fan" placeholder="Your name"> <input id="amount" type="number" value="10" min="0.1" step="0.1"> XLM
+<input id="message" placeholder="Message — try mentioning Editor!" size="34">
+<button onclick="tip()">Tip &amp; split</button><div id="out"></div></div>
+<div class="card"><h3>Recent tips</h3><div id="tips">none yet</div></div></main>
+<script>
+async function load(){const t=await(await fetch('/api/collaborators')).json();
+document.getElementById('team').innerHTML=t.map(c=>`<div>${c.name} <span class=muted>(${c.role})</span> — ${c.share}%</div>`).join('');}
+async function tip(){const r=await fetch('/api/tip',{method:'POST',headers:{'Content-Type':'application/json'},
+body:JSON.stringify({fan:fan.value,amount:+amount.value,message:message.value})});const d=await r.json();
+out.innerHTML=d.error?('⚠️ '+d.error):('✅ Split: '+d.parts.map(p=>`${p.name} ${p.amount} XLM`).join(' · ')+
+(d.hash?`<br><a target=_blank href="https://stellar.expert/explorer/testnet/tx/${d.hash}">View transaction on Stellar testnet</a>`:'<br>(demo mode: set FAN_SECRET to send real testnet XLM)'));
+const tips=await(await fetch('/api/tips')).json();
+document.getElementById('tips').innerHTML=tips.map(x=>`<div>${x.fan}: ${x.amount} XLM — “${x.message}”</div>`).join('');}
+load();
+</script></body></html>
