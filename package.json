@@ -1,0 +1,19 @@
+{
+  "name": "tipjar-agent",
+  "version": "1.0.0",
+  "description": "Creator micropayment tips on Stellar, split by an agent in one transaction",
+  "main": "index.js",
+  "directories": {
+    "test": "test"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "test": "node test/test.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "@stellar/stellar-sdk": "^17.5.0"
+  }
+}
